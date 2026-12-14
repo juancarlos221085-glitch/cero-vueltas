@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es-EC">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cero Vueltas · Cuenca</title>
+<meta name="description" content="Prepara tus gestiones en Cuenca antes de salir: lista de verificación, escáner de fechas de vencimiento y registro de obstáculos. Todo se guarda solo en tu dispositivo.">
+<meta name="theme-color" content="#00795e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cero Vueltas">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f6f8f7;color:#143937;font:16px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+header{background:white;border-bottom:1px solid #dee8e5;position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top)}
+nav,main,footer{width:min(1110px,92%);margin:auto}nav,section,button,form,.row{display:flex;align-items:center;gap:12px}nav{height:82px;gap:25px}
+.brand{font-size:22px;font-weight:bold;letter-spacing:-1px;display:flex;align-items:center;gap:8px;margin-right:auto}svg{width:21px;height:21px;flex:none}.brand svg{width:37px;height:42px}
+button,input,select{font:inherit;color:inherit}button,input{border:none;background:none}button{cursor:pointer;font-size:15px;font-weight:600;padding:12px;border-radius:12px;gap:8px;min-height:44px}
+button:hover,.active{background:#e1f7ee;color:#007957}
+:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+.tile{display:grid;place-items:center;border-radius:14px;width:49px;height:49px;flex:none}
+section{position:relative;overflow:hidden;background:linear-gradient(110deg,#d9f7ec,#e6f9ef);border-radius:26px;margin:34px 0;padding:44px;display:block}#art{position:absolute;right:0;bottom:0;width:47%;height:auto}section>div{position:relative;width:62%}
+h1{font-size:clamp(28px,3.15vw,45px);letter-spacing:-1.5px;margin:12px 0 25px;line-height:1.15}
+form,article,dialog{background:white;border-radius:18px;box-shadow:0 5px 18px #1945390b;border:1px solid #dfebe6}form{padding:9px 10px 9px 19px}
+input{flex:1;min-width:0;font-size:16px;padding:10px 0}
+form button,.primary{background:#00795e;color:white;padding:15px 20px}form button:hover,.primary:hover{background:#005844;color:white}
+h2{letter-spacing:-.7px;font-size:23px;margin:0}small,p{color:#4d6865;font-size:14px;line-height:1.5}.row{justify-content:space-between}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 35px}article{padding:20px}
+article button{width:100%;padding:0;text-align:left;gap:14px;font-size:16px}article button>svg{margin-left:auto;color:#6a8a85}
+.tile svg{width:26px;height:26px}article small{display:block;font-weight:400;margin-top:5px}
+.progress{margin:18px 0}.bar{height:7px;background:#eef1ef;border-radius:8px;margin-top:18px;overflow:hidden}.bar div{height:100%;background:#12b482}
+dialog{color:inherit;padding:26px;width:min(460px,94%);max-height:90vh;overflow:auto}dialog::backdrop{background:#06282377}
+label{display:flex;align-items:center;gap:10px;padding:15px 0;border-bottom:1px solid #eee}label input{flex:none;accent-color:teal;width:20px;height:20px}
+dialog .primary{margin-top:20px;width:100%;justify-content:center}dialog input[type=number]{border:1px solid #bbb;border-radius:8px;width:90px;height:40px;padding:6px;margin-left:auto}
+#notice{color:#8c4217;font-weight:600}
+select{margin-left:auto;max-width:48%;border:1px solid currentColor;border-radius:9px;padding:9px 4px;font:600 14px system-ui,Arial;background:white}
+[data-tone="0"]{color:#7a4a00;background:#fff4d7}[data-tone="1"]{color:#006448;background:#daf6eb}[data-tone="2"]{color:#a12d26;background:#ffe6e2}
+#verdict{padding:14px;border-radius:12px;line-height:1.5;margin-top:14px}#verdict small{display:block;color:inherit}
+a,#more{color:#007258;font-weight:bold}#more{margin:-20px auto 22px}dialog label{font-size:15px}dialog a{display:block;margin:14px 0}
+.actions{display:flex;gap:10px;margin:0 0 24px;flex-wrap:wrap}
+.actions button,#content .tool{border:1px solid #b8dbcf;background:white;color:#006448;justify-content:center}
+#content .tool{width:100%;margin-top:10px}
+#content input[type=file],#content input[type=date],#content .wide{font:inherit;width:100%;max-width:100%;border:1px solid #bfd6cf;padding:10px;border-radius:10px;margin:8px 0 16px;background:white;color:inherit}
+#content output{display:block;padding:12px;border-radius:10px}
+#warning p{background:#fff3d6;padding:12px;border-radius:10px;color:#704409}
+.demo{background:#fff7e0;border:1px solid #f1dca4;color:#6b4a00;border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.5;margin:20px 0 0}
+#install{display:none}#install.show{display:flex}
+footer{padding:30px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid #dee8e5;margin-top:40px}footer p{margin:6px 0}
+.linkbtn{padding:0;min-height:0;color:#007258;text-decoration:underline;font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:850px){#cards{grid-template-columns:1fr 1fr}nav{gap:4px}section{padding:28px}section>div{width:75%}}
+@media(max-width:670px){nav{height:62px}nav button{font-size:0;gap:0;padding:10px}.brand{font-size:18px}section{padding:22px 18px 125px;margin:16px 0}section>div{width:100%}#art{width:235px}form{padding:7px;gap:6px}form button{padding:12px 14px}input{padding-left:6px}#cards{grid-template-columns:1fr;gap:10px}article{padding:14px}h2{font-size:20px}.row small{font-size:12px}.actions button{font-size:14px;flex:1;padding:9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Principal"><span class="brand"><svg viewBox="0 0 40 46" aria-hidden="true"><path fill="#009c72" d="M20 45Q1 27 1 20A19 19 0 1 1 39 20Q39 28 20 45"/><path d="M11 20l6 6 12-13" stroke="white" stroke-width="5" fill="none" stroke-linecap="round"/></svg>Cero Vueltas</span><button class="active" id="home" aria-label="Inicio" aria-current="page">Inicio</button><button onclick="historyList()" aria-label="Mis gestiones">Mis gestiones</button><button onclick="savings()" aria-label="Mis ahorros">Mis ahorros</button></nav></header>
+<main id="main"><section>
+<svg id="art" viewBox="0 0 510 300" aria-hidden="true">
+<defs><g id="dome"><path fill="#fff0cd" d="M-29 0v-60h58V0"/><path fill="#177c91" d="M-34-60Q-35-99 0-111Q35-99 34-60"/><path fill="#57bfbe" d="M-22-60Q-22-94 0-111Q-6-92-6-60"/><path stroke="#194e5e" stroke-width="3" d="M0-108v-22m-7 7H7"/><path stroke="#ec9463" stroke-width="7" d="M-34-59H34"/><path stroke="#356771" stroke-width="9" stroke-linecap="round" d="M-16-20v-17M0-20v-17M16-20v-17"/></g><g id="house"><path fill="#ffefd7" d="M0 0v-37h60V0"/><path fill="#df744e" d="M-6-37l12-15h48l12 15"/><path stroke="#276461" stroke-width="7" d="M11-26v12M29-27V0M48-26v12"/></g></defs>
+<circle cx="381" cy="91" r="55" fill="#ffda85"/><path fill="#acdfcb" d="M0 280L165 133l64 31 98-74 94 46 89-73v237H0"/><path fill="#6ac1ab" d="M0 300L225 168l89 32 196-88v188"/><path fill="#318d80" d="M0 300Q240 240 510 156v144"/>
+<use href="#dome" transform="translate(406 244) scale(.84)"/><use href="#dome" transform="translate(284 244) scale(.84)"/><use href="#dome" transform="translate(345 242) scale(1.23)"/>
+<g id="town"></g><path fill="#116957" d="M0 300Q140 228 310 276Q393 289 510 230V300"/>
+<path d="M55 300Q110 254 171 259T205 216" stroke="white" stroke-width="4" stroke-dasharray="7 7" fill="none"/>
+<path fill="#00855e" d="M205 218Q164 172 164 151A41 41 0 1 1 246 151Q246 172 205 218"/><path d="M188 150l12 12 23-25" stroke="white" stroke-width="8" stroke-linecap="round" fill="none"/></svg>
+<div><b>Hola 👋</b><h1>¿Qué necesitas resolver hoy?</h1><form role="search"><label class="sr" for="q">Buscar gestión</label><input id="q" required placeholder="Ej. renovar mi licencia" autocomplete="off"><button aria-label="Revisar">Revisar →</button></form><div id="notice" role="status"></div></div></section>
+<div class="actions"><button onclick="scan()">＋ Escanear documento</button><button onclick="reports()">＋ Mis obstáculos</button><button id="install" onclick="install()">⬇ Instalar app</button></div>
+<div class="row"><h2>Gestiones frecuentes</h2><small>Cuenca, Ecuador</small></div><div id="cards"></div>
+<button id="more" onclick="catalog()" aria-expanded="false">Ver las 20 gestiones ↓</button>
+<h2>En progreso</h2><div id="pending" aria-live="polite"></div>
+<p class="demo"><b>Versión de prueba.</b> Las listas de requisitos son <b>ejemplos orientativos</b>, no información oficial. Antes de salir, confirma requisitos, costos y horarios en el canal oficial de cada entidad.</p>
+</main>
+<footer>
+<p><b>Tu privacidad:</b> no hay cuentas ni servidores. Tus listas, avisos y cálculos se guardan solo en este dispositivo y navegador. Las fotos del escáner se leen en tu teléfono y no se envían a ningún lado.</p>
+<p><button class="linkbtn" onclick="wipe()">Borrar todos mis datos de este dispositivo</button> · <button class="linkbtn" onclick="installHelp()">Cómo instalar en el celular</button></p>
+<p><small>Cero Vueltas no está afiliada a ninguna entidad pública. El escáner usa Tesseract.js (licencia Apache 2.0).</small></p>
+</footer>
+<dialog aria-labelledby="title"><div class="row"><h2 id="title"></h2><button onclick="dlg.close()" aria-label="Cerrar">✕</button></div><div id="content"></div></dialog>
+
+<script>
+const $=s=>document.querySelector(s),dlg=$('dialog'),content=$('#content'),cards=$('#cards'),pending=$('#pending'),notice=$('#notice'),more=$('#more')
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+$('#town').innerHTML=Array.from({length:7},(_,i)=>'<use href="#house" x="'+(128+i*59)+'" y="'+(270+i%2*13)+'"/>').join('')
+$('#home').onclick=()=>{dlg.open&&dlg.close();scrollTo({top:0})}
+
+const DOC='M6 2H15L20 7V22H6ZM15 2V7H20M9 12H17M9 16H17'
+const data=[
+['Matriculación vehicular','Movilidad','vehicul|auto|carro|matric','M3 17V10L6 5H18L21 10V17H3M3 10H21M6 14H8M16 14H18M5 18V20M19 18V20','Cédula preparada|Comprobante de pago|Revisión técnica verificada|Turno confirmado','Consulta con EMOV si puedes cambiar el turno antes de desplazarte.'],
+['Renovar licencia','Transporte','licen|conduc','M2 4H22V20H2ZM14 10H19M14 14H18M5 16Q8 12 11 16M8 8a2 2 0 1 0 .1 0','Documento de identidad|Licencia anterior|Pago verificado|Cita confirmada','Consulta los turnos de otras agencias de la ANT.'],
+['Retirar medicamento','Salud','medic|farmac|receta','M4 12L12 4A5.66 5.66 0 0 1 20 12L12 20A5.66 5.66 0 0 1 4 12ZM8 8L16 16','Receta vigente si corresponde|Presentación y dosis verificadas|Existencias confirmadas','Pide que comprueben existencias en otra sucursal.'],
+['Matrícula escolar','Educación','escuel|coleg|hij|educ','M1 9L12 4L23 9L12 14ZM5 12V17Q12 22 19 17V12M22 10V17','Identificación del estudiante|Datos del representante|Cupo confirmado','Pregunta por el siguiente período de inscripción.'],
+['Trámite bancario','Finanzas','banc|cuenta|tarjet','M2 9L12 3L22 9ZM5 12V18M12 12V18M19 12V18M2 21H22','Identificación vigente|Requisitos de la agencia|Horario confirmado','Comprueba si tu banco ofrece la operación en su aplicación.'],
+['Examen médico','Salud','exam|laborat|analisi','M9 3V10L3 19Q2 21 5 21H19Q22 21 21 19L15 10V3M7 3H17M7 15H17','Orden revisada|Preparación consultada con el laboratorio|Cita disponible','Consulta con el laboratorio antes de modificar tu alimentación o medicación.'],
+['Comprar repuesto','Compras','repuest|pieza','M2 7L12 2L22 7V17L12 22L2 17ZM2 7L12 12L22 7M12 12V22','Referencia de la pieza|Compatibilidad comprobada|Reserva confirmada','Pide una foto del código antes de ir.']]
+const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'"/></svg>'
+document.querySelectorAll('nav button').forEach((b,i)=>b.insertAdjacentHTML('afterbegin',icon(['M3 10L12 3L21 10V21H15V14H9V21H3Z','M5 5H19V22H5ZM9 3H15V7H9ZM9 12H15M9 16H14','M3 6H20V20H3ZM3 6L17 2V6M21 11H15V15H21Z'][i])))
+
+const portals=[
+['EMOV','www.emov.gob.ec'],['ANT','www.ant.gob.ec'],null,['Ministerio de Educación','educacion.gob.ec'],null,null,null,
+['Registro Civil','www.registrocivil.gob.ec'],['SRI','www.sri.gob.ec'],['IESS','www.iess.gob.ec'],['Municipio de Cuenca','www.cuenca.gob.ec'],['ETAPA','www.etapa.net.ec'],['CentroSur','www.centrosur.gob.ec']]
+const links=[0,1,2,3,4,5,6]
+const extra=[
+['Renovar cédula',7,'cedula|identidad','Datos personales revisados|Forma de pago confirmada|Turno verificado','Pregunta si hay citas en otra agencia.'],
+['Solicitar pasaporte',7,'pasaport','Identificación preparada|Condiciones para menores revisadas|Turno confirmado','Revisa otras fechas antes de reservar un viaje.'],
+['Certificado de nacimiento',7,'nacimiento','Datos de inscripción revisados|Formato aceptado confirmado|Acceso al portal comprobado','Pregunta si aceptan el certificado digital.'],
+['Inscribir el RUC',8,'ruc','Actividad económica definida|Dirección revisada|Canal de inscripción confirmado','Consulta si puedes inscribirte en línea.'],
+['Declarar impuestos',8,'impuest|renta|\\biva\\b','Período fiscal revisado|Comprobantes reunidos|Acceso al SRI confirmado','Consulta las opciones de recuperación de clave.'],
+['Cita médica IESS',9,'cita|consulta medica','Cobertura consultada|Especialidad confirmada|Fecha y sede verificadas','Consulta otros centros de atención disponibles.'],
+['Historial de aportes',9,'aporte|historia laboral','Acceso al IESS comprobado|Período identificado|Datos del empleador revisados','Consulta los canales de atención al afiliado.'],
+['Pagar predial',10,'predial|catastro','Clave catastral revisada|Valor consultado|Canal de pago verificado','Comprueba si puedes pagar en línea.'],
+['Pagar agua',11,'agua|etapa','Cuenta de servicio identificada|Saldo consultado|Medio de pago confirmado','Consulta los puntos de recaudación de ETAPA.'],
+['Pagar luz',12,'luz|electric|centrosur','Código de cliente revisado|Saldo consultado|Canal de pago comprobado','Pregunta por los canales digitales de pago.'],
+['Revisión técnica vehicular',0,'revision tecnica|rtv','Placa verificada|Centro seleccionado|Turno confirmado','Consulta si puedes reagendar la revisión.'],
+['Consultar multas',1,'multa|citacion','Entidad emisora identificada|Placa o identificación revisada|Valor verificado','Si la multa es municipal, consulta también a EMOV.'],
+['Certificado de afiliación',9,'afiliacion','Datos personales revisados|Acceso al portal comprobado|Formato aceptado confirmado','Consulta si puedes descargarlo desde el portal del IESS.']]
+for(const [name,id,pattern,items,plan] of extra){
+ links.push(id)
+ data.push([name,portals[id][0],pattern,DOC,items,plan])
+}
+let expanded=false
+function catalog(){
+ expanded=!expanded
+ more.textContent=expanded?'Mostrar menos ↑':'Ver las 20 gestiones ↓'
+ more.setAttribute('aria-expanded',expanded)
+ render()
+ if(!expanded)cards.scrollIntoView()
+}
+function render(){
+cards.innerHTML=data.slice(0,expanded?20:6).map(([name,cat,,d],i)=>'<article><button onclick="review('+i+')"><span class="tile" style="background:#'+['d6f6ea','e4edff','ffeada','ede7ff','fff2cc','daf4f7'][i%6]+';color:#'+['008565','366ed2','b5541c','6a46b0','8a5c00','0f7584'][i%6]+'">'+icon(d)+'</span><span>'+name+'<small>'+cat+'</small></span>'+icon('M9 6L15 12L9 18')+'</button></article>').join('')
+}
+render()
+
+const issues=['Sin turnos','Sistema fuera de servicio','Documento rechazado','Horario distinto','Sin existencias']
+const advice=['Pregunta cuándo se habilitan nuevos turnos.','Confirma que se restableció el servicio antes de salir.','Consulta qué formato y vigencia exige la entidad.','Confirma el horario de atención para tu gestión.','Pide que te reserven el producto antes de ir.']
+let state=load('cv',{}),records=load('cvReports',{})
+for(const k of Object.keys(state))if(!data[k]||!Array.isArray(state[k]))delete state[k]
+for(const k of Object.keys(records))if(!data[k])delete records[k]
+function save(){store('cv',state);pending.innerHTML=list(false)||'<p>No tienes gestiones pendientes.</p>'}
+function list(all){return Object.keys(state).map(i=>{
+ const n=state[i].filter(v=>v===true).length,m=data[i][4].split('|').length,touched=state[i].some(v=>v!=null)
+ if(!all&&!records[i]&&(n===m||!touched))return ''
+ const mark=records[i]||state[i].includes('missing')?['🔴','con obstáculo']:n===m?['🟢','completa']:['🟠','en curso']
+ return '<article class="progress"><button onclick="review('+i+')">'+data[i][0]+'<small style="margin-left:auto"><span aria-hidden="true">'+mark[0]+' </span><span class="sr">'+mark[1]+': </span>'+n+' de '+m+'</small> ›</button><div class="bar" aria-hidden="true"><div style="width:'+100*n/m+'%"></div></div></article>'}).join('')}
+function show(t,h){$('#title').textContent=t;content.innerHTML=h;if(!dlg.open)dlg.showModal();content.scrollTop=0;dlg.scrollTop=0}
+function historyList(){show('Mis gestiones',list(true)||'<p>Abre una gestión para comenzar.</p>')}
+
+function review(i){
+ const [name,,,,requirements,plan]=data[i], source=portals[links[i]]
+ const items=requirements.split('|')
+ state[i]??=[]
+ show(name,`<div id="verdict" role="status"></div>
+ <p class="demo" style="margin-top:12px"><b>Guía de ejemplo.</b> Esta lista es orientativa, no oficial. Confirma requisitos y horarios con la entidad. Tus cambios se guardan solo en este dispositivo.</p>
+ ${items.map(item=>`<label>${item}<select><option>Por verificar</option><option>Confirmado</option><option>Me falta</option></select></label>`).join('')}
+ <div id="warning"></div><div id="alternative"><p><b>Plan B</b> · ${plan}</p></div>
+ ${source?`<a href="https://${source[1]}/" target="_blank" rel="noopener noreferrer">Ir al sitio oficial de ${source[0]} ↗</a>`:''}
+ <button class="primary" onclick="dlg.close()">Listo</button>`)
+ const values=[null,true,'missing']
+ const selects=[...content.querySelectorAll('select')]
+ function update(){
+   const missing=items.filter((_,j)=>state[i][j]==='missing')
+   const unknown=items.filter((_,j)=>!state[i][j])
+   const tone=records[i]||missing.length?2:unknown.length?0:1
+   const box=$('#verdict')
+   box.dataset.tone=tone
+   box.innerHTML='<b>'+['Falta verificar','Lista completada por ti','Hay un obstáculo'][tone]+'</b><small>'+
+    (records[i]?issues[records[i].type]+' · Elimina tu aviso cuando lo resuelvas.':missing.length?'Te falta confirmar o conseguir lo siguiente · '+missing.join(', '):unknown.length?'Siguiente paso · '+unknown[0]:'Revisa que tus confirmaciones sigan vigentes.')+'</small>'
+   $('#alternative').hidden=tone===1
+   save()
+ }
+ selects.forEach((el,j)=>{
+   el.selectedIndex=Math.max(0,values.indexOf(state[i][j]))
+   el.dataset.tone=el.selectedIndex
+   el.onchange=()=>{
+     state[i][j]=values[el.selectedIndex]
+     el.dataset.tone=el.selectedIndex
+     update()
+   }
+ })
+ update()
+ const r=records[i]
+ if(r)$('#warning').innerHTML=`<p><b>Tu aviso del ${new Date(r.time).toLocaleDateString('es-EC')} · ${issues[r.type]}</b><br>${advice[r.type]}</p>`
+ content.querySelector('.primary').insertAdjacentHTML('beforebegin',`<button class="tool" onclick="scan(${i})">Escanear documento</button><button class="tool" onclick="reports(${i})">${r?'Gestionar aviso':'Registrar obstáculo'}</button>`)
+}
+
+function savings(){
+ const v=load('cost',[0,45,3])
+ show('Mis ahorros','<p>Estima cuánto ahorraste al evitar viajes innecesarios.</p>'+['Viajes evitados','Minutos por viaje','Dólares por viaje (pasajes, parqueo)'].map((s,i)=>'<label>'+s+'<input type="number" inputmode="decimal" min="0" step="any" value="'+(+v[i]||0)+'" oninput="calc()"></label>').join('')+'<h3 id="total" aria-live="polite"></h3><button class="primary" onclick="dlg.close()">Listo</button>');calc()}
+function calc(){const x=[...content.querySelectorAll('input')].map(e=>Math.max(0,+e.value||0));store('cost',x);$('#total').textContent=(x[0]*x[1]/60).toFixed(1).replace('.',',')+' horas · $'+(x[0]*x[2]).toFixed(2).replace('.',',')}
+
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim()
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ const s=norm($('#q').value)
+ let i=data.findIndex(a=>norm(a[0])===s)
+ if(i<0)i=/escuel|coleg|hij|educ/.test(s)&&/matric|escuel|coleg/.test(s)?3:/revision tecnica|rtv/.test(s)?17:/multa|citacion/.test(s)?18:data.findIndex(a=>new RegExp(a[2]).test(s))
+ notice.textContent=i<0?'Aún no tenemos esa guía. Prueba con una de las gestiones frecuentes.':''
+ if(i<0){expanded=false;catalog()}else review(i)
+}
+
+function reports(i=0){
+ show('Mis obstáculos',`<p>Guarda un aviso por gestión. Solo tú lo verás, en este dispositivo.</p>
+ <label class="sr" for="which">Gestión</label>Gestión<select class="wide" id="which">${data.map(([name],j)=>`<option ${i==j?'selected':''}>${name}</option>`).join('')}</select>
+ <label class="sr" for="issue">Obstáculo</label>Obstáculo<select class="wide" id="issue">${issues.map(x=>`<option>${x}</option>`).join('')}</select>
+ <button class="primary" id="register">Guardar aviso</button>
+ ${Object.keys(records).map(k=>`<hr><b>${data[k][0]}</b><p>${issues[records[k].type]} · ${new Date(records[k].time).toLocaleDateString('es-EC')}</p><div class="row"><button onclick="review(${k})">Ver gestión</button><button onclick="resolveIssue(${k})">Eliminar aviso</button></div>`).join('')}`)
+ $('#which').onchange=e=>reports(e.target.selectedIndex)
+ $('#issue').selectedIndex=records[i]?.type??0
+ $('#register').onclick=()=>{
+   records[i]={type:$('#issue').selectedIndex,time:Date.now()}
+   store('cvReports',records)
+   review(i)
+ }
+}
+function resolveIssue(i){delete records[i];store('cvReports',records);save();reports(i)}
+dlg.addEventListener('close',()=>{content.replaceChildren()})
+dlg.addEventListener('click',e=>{if(e.target!==dlg)return;const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()})
+
+let ocrReady
+function loadOCR(){
+ return ocrReady??=new Promise((ok,fail)=>{
+   if(window.Tesseract)return ok()
+   const s=document.createElement('script');s.src='vendor/tesseract.min.js';s.onload=ok;s.onerror=()=>{ocrReady=null;fail()};document.head.append(s)
+ })
+}
+function scan(i){
+ show('Revisar vencimiento',`<p>Elige o toma una foto clara de la fecha de vencimiento. La lectura se hace en tu dispositivo: la app no envía ni guarda la imagen.</p>
+ <label class="sr" for="photo">Foto del documento</label><input id="photo" type="file" accept="image/*">
+ <p id="reading" role="status"></p>
+ <div id="dates"></div>
+ <label for="expiry" style="border:0;padding:0">Fecha de vencimiento</label><input type="date" id="expiry">
+ <output aria-live="polite">También puedes escribir la fecha a mano.</output>
+ <p>Comprueba la fecha en el original. Esta revisión no acredita la validez del documento.</p>
+ <button class="primary" id="back">${i==null?'Cerrar':'Volver a la gestión'}</button>`)
+ const file=$('#photo'),expiry=$('#expiry'),out=$('output'),status=$('#reading'),dates=$('#dates')
+ $('#back').onclick=()=>i==null?dlg.close():review(i)
+ expiry.oninput=()=>{
+   if(!expiry.value){out.removeAttribute('data-tone');out.textContent='Indica una fecha.';return}
+   const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Guayaquil'}).format(new Date())
+   const days=Math.round((Date.parse(expiry.value)-Date.parse(today))/86400000)
+   out.dataset.tone=days<0?2:days<=30?0:1
+   out.textContent=days<0?'Fecha vencida hace '+(-days)+(days===-1?' día':' días')+'. Consulta la renovación antes de salir.':days===0?'Vence hoy.':'Faltan '+days+(days===1?' día':' días')+' para el vencimiento.'
+ }
+ file.onchange=async()=>{
+   const photo=file.files[0]
+   if(!photo)return
+   expiry.value='';expiry.oninput();dates.replaceChildren()
+   if(photo.size>15000000){status.textContent='Elige una imagen de hasta 15 MB.';return}
+   file.disabled=true
+   status.textContent='Preparando el lector (la primera vez puede tardar un poco)…'
+   let worker
+   try{
+     await loadOCR()
+     status.textContent='Leyendo la imagen en tu dispositivo…'
+     worker=await Tesseract.createWorker('spa',1,{langPath:new URL('vendor/',location.href).href,workerPath:new URL('vendor/tesseract-worker-spa.js',location.href).href,corePath:new URL('vendor/tesseract-core.js',location.href).href,cacheMethod:'none',workerBlobURL:false})
+     const {data:{text}}=await worker.recognize(photo)
+     const found=new Set()
+     for(const match of text.matchAll(/\b(\d{4}|\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4}|\d{1,2})\b/g)){
+       let [,d,m,y]=match
+       if(d.length===4)[d,y]=[y,d]
+       const iso=[y,m.padStart(2,'0'),d.padStart(2,'0')].join('-')
+       if(y.length===4&&Number.isFinite(Date.parse(iso))&&new Date(iso).toISOString().startsWith(iso))found.add(iso)
+     }
+     status.textContent=found.size?'Toca la fecha que corresponde al vencimiento.':'No se detectaron fechas con números (ej. 12/05/2027). Prueba otra foto o escríbela.'
+     for(const iso of found){
+       const btn=document.createElement('button')
+       btn.className='tool'
+       btn.textContent=iso.split('-').reverse().join('/')
+       btn.onclick=()=>{expiry.value=iso;expiry.oninput()}
+       dates.append(btn)
+     }
+   }catch(err){console.warn(err);status.textContent=navigator.onLine?'No se pudo leer la foto. Escribe la fecha a mano.':'Sin conexión: abre el escáner una vez con internet para que quede disponible. Mientras, escribe la fecha a mano.'}
+   finally{file.disabled=false;worker?.terminate()}
+ }
+}
+
+function wipe(){
+ show('Borrar mis datos','<p>Se borrarán de este dispositivo tus listas de gestiones, avisos y cálculo de ahorros. No se puede deshacer.</p><button class="primary" id="wipeok" style="background:#a12d26">Sí, borrar todo</button><button class="tool" onclick="dlg.close()">Cancelar</button>')
+ $('#wipeok').onclick=()=>{['cv','cvReports','cost'].forEach(k=>localStorage.removeItem(k));state={};records={};save();show('Listo','<p>Se borraron tus datos de este dispositivo.</p><button class="primary" onclick="dlg.close()">Cerrar</button>')}
+}
+
+// App instalable
+let deferred
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#install').classList.add('show')})
+addEventListener('appinstalled',()=>{deferred=null;$('#install').classList.remove('show')})
+function install(){if(deferred){deferred.prompt();deferred=null;$('#install').classList.remove('show')}else installHelp()}
+function installHelp(){show('Instalar en el celular','<p><b>Android (Chrome):</b> abre el menú ⋮ y toca «Instalar app» o «Agregar a la pantalla principal».</p><p><b>iPhone (Safari):</b> toca el botón Compartir ⬆ y luego «Agregar a inicio».</p><p>Después la abres desde su ícono, como cualquier app, y funciona aunque no tengas internet.</p><button class="primary" onclick="dlg.close()">Entendido</button>')}
+if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))
+
+save()
+</script>
+</body>
+</html>
